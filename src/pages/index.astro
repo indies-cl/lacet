@@ -1,17 +1,76 @@
 ---
+import Layout from "../layouts/Layout.astro";
 
+const DETAILS = {
+  name: "Latin American Committee for Entrepreneurship and Technology",
+  email: "rene@indies.cl",
+  status: "Online",
+  location: "The Americas",
+};
+
+const MARKETING = {
+  what: "A collective of communities from North to South America, uniting to put Latin America on the global tech map.",
+  why: "Our region is vast and fragmented by borders, but united by potential. \n We cannot grow in isolation. \n We collaborate to unlock the continent's power. \n We collaborate to make the region blossom.",
+  who: {
+    desc: "Spanning the continent from Mexico to Chile",
+    members: [
+      { name: "indies.la", url: "https://indies.la/" },
+      { name: "Crafter Station", url: "https://www.crafterstation.com" },
+      { name: "The Hackathon Company", url: "https://www.hackathon.lat/" },
+      { name: "the502project", url: "https://www.the502project.com/" },
+      {
+        name: "AI Playground",
+        url: "https://www.instagram.com/aiplaygroundstech/",
+      },
+    ],
+  },
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+      <link rel="icon" href="/favicon.ico" />
+      <meta name="viewport" content="width=device-width" />
+      <meta name="generator" content={Astro.generator} />
+      <title>{DETAILS.name}</title>
+    </head>
+    <body>
+      <main class="p-8 space-y-8 max-w-2xl text-balance text-sm">
+        <h1 class="uppercase">{DETAILS.name}</h1>
+        <div class="uppercase">
+          <p>
+            CONTACT: <a
+              href={`mailto:${DETAILS.email}`}
+              class="text-brand hover:underline">{DETAILS.email}</a
+            >
+          </p>
+          <p>STATUS: {DETAILS.status}</p>
+          <p>LOCATION: {DETAILS.location}</p>
+        </div>
+        <p># WHAT</p>
+        <p>{MARKETING.what}</p>
+        <p># WHY</p>
+        <p class="whitespace-pre-line">{MARKETING.why}</p>
+        <p># WHO</p>
+        <p>{MARKETING.who.desc}</p>
+        <div>
+          <p>MEMBERS:</p>
+
+          <ul class="font-mono">
+            {
+              MARKETING.who.members.map((member) => (
+                <li>
+                  - [<span>{member.name}</span>](
+                  <span class="text-brand">{member.url}</span>)
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </main>
+    </body>
+  </html>
+</Layout>
